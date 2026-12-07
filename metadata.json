@@ -1,0 +1,6 @@
+{
+  "name": "Kirana Voice",
+  "description": "Smart Shop Voice Dashboard for managing kirana inventory, sales billing, customer udhar, payments, and daily expenses in Telugu and English.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

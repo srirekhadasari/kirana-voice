@@ -1,0 +1,16 @@
+services:
+  kirana-voice:
+    build: .
+    container_name: kirana-voice
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - HOST=0.0.0.0
+      - DB_PATH=/app/data/kirana-voice.db
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

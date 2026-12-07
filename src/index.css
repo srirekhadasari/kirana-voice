@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-success: #137333;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #E6F4EA;
+  --color-on-success-container: #0D5022;
+
+  --color-warning: #B06000;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FEF7E0;
+  --color-on-warning-container: #7A4200;
+
+  --color-info: #1967D2;
+  --color-on-info: #FFFFFF;
+  --color-info-container: #E8F0FE;
+  --color-on-info-container: #174EA6;
+
+  --color-light-primary: #00614F;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #0D7C66;
+  --color-light-on-primary-container: #BBFFE9;
+  --color-light-secondary: #44655B;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #C3E8DA;
+  --color-light-on-secondary-container: #48695F;
+  --color-light-tertiary: #894032;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #A75748;
+  --color-light-on-tertiary-container: #FFEEEA;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+
+  --color-light-background: #F9F9FF;
+  --color-light-on-background: #0C1B33;
+  --color-light-surface: #F9F9FF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F1F3FF;
+  --color-light-surface-container: #E8EEFF;
+  --color-light-surface-container-high: #DFE8FF;
+  --color-light-surface-container-highest: #D7E3FF;
+  --color-light-on-surface: #0C1B33;
+  --color-light-on-surface-variant: #3E4945;
+  --color-light-outline: #6E7A75;
+  --color-light-outline-variant: #BDC9C4;
+
+  --font-display: "Mulish", "Noto Sans Telugu", sans-serif;
+  --font-headline: "Mulish", "Noto Sans Telugu", sans-serif;
+  --font-title: "Instrument Sans", "Noto Sans Telugu", sans-serif;
+  --font-body: "Instrument Sans", "Noto Sans Telugu", sans-serif;
+  --font-label: "Instrument Sans", "Noto Sans Telugu", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .dark body {
+    background-color: #04132B;
+    color: #D7E3FF;
+  }
+}
+
+@keyframes voiceWave {
+  0%, 100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.wave-bar {
+  animation: voiceWave 1.1s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.wave-bar-idle {
+  transform: scaleY(0.55);
+  transition: transform 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-bar {
+    animation: none;
+    transform: scaleY(0.7);
+  }
+}
